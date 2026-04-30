@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.acplatform.formative.MeetingFlowIT
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.07 s -- in com.acplatform.formative.MeetingFlowIT

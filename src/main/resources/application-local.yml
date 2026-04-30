@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    # `stringtype=unspecified` lets the JDBC driver send String parameters
+    # without a typed binding, so Postgres can parse them into native types
+    # (inet, vector, ...) where the column requires it.
+    url: jdbc:postgresql://localhost:5432/acplatform?stringtype=unspecified
+    username: ${DB_USERNAME:acplatform}
+    password: ${DB_PASSWORD:acplatform}
+  jpa:
+    show-sql: true
+
+ac:
+  jwt:
+    issuer: ac-platform
+    secret: ${AC_JWT_SECRET:change-me-local-only-do-not-use-in-prod-1234567890abcdef}
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 7
+  storage:
+    type: local
+    local-path: ${AC_STORAGE_LOCAL_PATH:./var/storage}
+  ai:
+    anthropic-api-key: ${ANTHROPIC_API_KEY:}
+    model: ${AC_AI_MODEL:claude-sonnet-4-6}
+    embedding-model: ${AC_AI_EMBEDDING_MODEL:text-embedding-3-small}
